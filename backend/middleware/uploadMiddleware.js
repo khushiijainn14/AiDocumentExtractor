@@ -2,31 +2,21 @@ const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
 const fsp = require("fs/promises");
-
 const uploadDir = path.join(__dirname, "..", "uploads");
 
 fs.mkdirSync(uploadDir, { recursive: true });
 
-const storage = multer.diskStorage({    
-    destination: (req, file, cb) => {
-        cb(null, uploadDir);
-    },
+const storage = multer.diskStorage({
+    destination: (req, file, cb) => cb(null, uploadDir),
 
     filename: (req, file, cb) => {
-        const uniqueName =
-            Date.now() + "-" + Math.round(Math.random() * 1e9);
-
-        const extension = path.extname(file.originalname).toLowerCase();
-
-        cb(null, uniqueName + extension);
+        cb(null, crypto.randomUUID() + path.extname(file.originalname).toLowerCase());
     }
 });
 
-const fileFilter = (req, file, cb) =>{
+const fileFilter = (req, file, cb) => {
     const allowedExtensions = [".doc", ".docx"];
-
     const extension = path.extname(file.originalname).toLowerCase();
-
     if (allowedExtensions.includes(extension)) {
         cb(null, true);
     } else {
@@ -35,11 +25,11 @@ const fileFilter = (req, file, cb) =>{
 };
 
 const validateMagicBytes = async (req, res, next) => {
-    if(!req.file) {
-        return res.status(400).json({message: "Please upload a document."});
+    if (!req.file) {
+        return res.status(400).json({ message: "Please upload a document." });
     }
 
-    try{
+    try {
         const extension = path.extname(req.file.originalname).toLowerCase();
 
         const fileHandle = await fsp.open(req.file.path, "r");
@@ -88,7 +78,7 @@ const validateMagicBytes = async (req, res, next) => {
         next();
 
     } catch (error) {
-        await fsp.unlink(req.file.path).catch(() => {});
+        await fsp.unlink(req.file.path).catch(() => { });
         return res.status(500).json({
             success: false,
             message: "Unable to validate uploaded file."
@@ -96,6 +86,5 @@ const validateMagicBytes = async (req, res, next) => {
     }
 };
 
-const upload = multer({storage: storage, fileFilter: fileFilter, limits: { fileSize:5 * 1024 * 1024 }});
-
-module.exports ={ upload, validateMagicBytes} ;
+const upload = multer({ storage: storage, fileFilter: fileFilter, limits: { fileSize: 5 * 1024 * 1024 } });
+module.exports = { upload, validateMagicBytes };
