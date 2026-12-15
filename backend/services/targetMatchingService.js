@@ -1,10 +1,6 @@
 const { findRelevantBlocks } = require("./similarityService");
 
-const matchAllTargets = (
-    embeddedTargets,
-    embeddedBlocks,
-    topK = 5
-) => {
+const matchAllTargets = (embeddedTargets,embeddedBlocks, topK = 5) => {
     const matchingResults = {};
 
     for (const target of embeddedTargets) {
@@ -13,13 +9,11 @@ const matchAllTargets = (
             embeddedBlocks,
             topK
         );
-
         matchingResults[target.targetKey] = {
             description: target.description,
             relevantBlocks
         };
     }
-
     return matchingResults;
 };
 

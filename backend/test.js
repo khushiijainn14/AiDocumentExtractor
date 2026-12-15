@@ -1,41 +1,26 @@
-const path = require("path");
 const mammoth = require("mammoth");
-const { cleanRawText, cleanHtml } = require("./services/documentCleaning");
+const { cleanHtml } = require("./services/documentCleaning");
 const processDocument = require("./services/documentProcessor");
-const { testMatching } = require("./services/matchingTestService");
+const { generateBlockEmbeddings } = require("./services/blockEmbeddingService");
+const { generateTargetEmbeddings } = require("./services/targetEmbeddingService");
+const { matchAllTargets } = require("./services/targetMatchingService");
 
 const run = async () => {
-    try {
-        const filePath = path.join(
-            __dirname,
-            "uploads",
-            "37ededb9-70ca-4f00-8259-24ba9aa90f10.docx"
-        );
+    const filePath = "./uploads/8c8d6b03-b7b2-421c-9227-5f7f70c4e4fd.docx";
 
-        // Step 1: Extract text and HTML using Mammoth
-        const rawResult = await mammoth.extractRawText({ path: filePath });
-        const htmlResult = await mammoth.convertToHtml({ path: filePath });
+    const raw = await mammoth.extractRawText({ path: filePath });
+    const html = await mammoth.convertToHtml({ path: filePath });
+    const cleanedHtml = cleanHtml(html.value);
+    const processedDocument = processDocument({ cleanedHtml });
+    const embeddedDocument = await generateBlockEmbeddings(processedDocument);
+    const embeddedTargets = await generateTargetEmbeddings();
+    const matchingResults = matchAllTargets(embeddedTargets, embeddedDocument.blocks, 5);
 
-        // Step 2: Clean extracted content
-        const cleanedExtractedText = cleanRawText(rawResult.value);
-        const cleanedHtmlContent = cleanHtml(htmlResult.value);
-
-        // Step 3: Convert document into structured blocks
-        const processedDocument = processDocument({
-            cleanedText: cleanedExtractedText,
-            cleanedHtml: cleanedHtmlContent
-        });
-
-        console.log("Total blocks:", processedDocument.totalBlocks);
-
-        // Step 4: Generate embeddings and match targets
-        const results = await testMatching(processedDocument);
-
-        console.log(JSON.stringify(results, null, 2));
-
-    } catch (error) {
-        console.error(error);
-    }
+    // console.log("Processed Blocks:", processedDocument);
+    // console.log("Block Embeddings:", embeddedDocument);
+    // console.log("Target Embeddings:", embeddedTargets);
+    // console.log("Matching Results:");
+    console.dir(matchingResults, { depth: null });
 };
 
-run();
+run().catch(console.error);

@@ -1,3 +1,4 @@
+//Calculates similarity
 const cosineSimilarity = (vectorA, vectorB) => {
     let dotProduct = 0;
     let magnitudeA = 0;
@@ -14,11 +15,7 @@ const cosineSimilarity = (vectorA, vectorB) => {
     return dotProduct / denominator;
 };
 
-const findRelevantBlocks = (
-    targetEmbedding,
-    embeddedBlocks,
-    topK = 5
-) => {
+const findRelevantBlocks = (targetEmbedding,embeddedBlocks,topK = 5) => {
     return embeddedBlocks
         .map(block => ({
             blockId: block.blockId,
@@ -26,9 +23,7 @@ const findRelevantBlocks = (
             type: block.type,
             content: block.content,
             score: cosineSimilarity(targetEmbedding, block.embedding)
-        }))
-        .sort((a, b) => b.score - a.score)
-        .slice(0, topK);
+        })).sort((a, b) => b.score - a.score).slice(0, topK);
 };
 
 module.exports = {cosineSimilarity,findRelevantBlocks};

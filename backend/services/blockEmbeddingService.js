@@ -1,4 +1,4 @@
-
+//Generates document block embeddings
 const { generateEmbedding } = require("./embeddingService");
 
 const generateBlockEmbeddings = async (processedDocument) => {
@@ -9,10 +9,18 @@ const generateBlockEmbeddings = async (processedDocument) => {
     const embeddedBlocks = [];
 
     for (const block of processedDocument.blocks) {
-        const text = Array.isArray(block.content)
-            ? block.content.map(row => row.join(" | ")).join("\n")
-            : block.content;
-
+        // this is will handle both text and table blocks 
+        //const block = {
+        //   content: [
+        //     ["Name", "Age", "City"],
+        //     ["Alice", 30, "Paris"],
+        //     ["Bob", 25, "Tokyo"]
+        //   ]
+        // };
+        // OUTPUT WILL BE-- Name | Age | City
+        // Alice | 30 | Paris
+        // Bob | 25 | Tokyo
+        const text = Array.isArray(block.content) ? block.content.map(row => row.join(" | ")).join("\n") : block.content;
         const embedding = await generateEmbedding(text);
 
         embeddedBlocks.push({
@@ -23,11 +31,8 @@ const generateBlockEmbeddings = async (processedDocument) => {
             embedding
         });
     }
-
-    return {
-        totalBlocks: embeddedBlocks.length,
-        blocks: embeddedBlocks
-    };
+    console.log(`Total embedded blocks: ${embeddedBlocks.length}`);
+    return {totalBlocks: embeddedBlocks.length, blocks: embeddedBlocks};
 };
 
 module.exports = { generateBlockEmbeddings };

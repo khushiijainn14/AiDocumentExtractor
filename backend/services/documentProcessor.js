@@ -1,7 +1,7 @@
-
+//Converts HTML into structured blocks: paragraphs, headings and tables.
 const cheerio = require("cheerio");
 
-const processDocument = ({ cleanedText = "", cleanedHtml = "" }) => {
+const processDocument = ({cleanedHtml = "" }) => {
     const $ = cheerio.load(cleanedHtml);
     const blocks = [];
     // Extract table data
@@ -17,7 +17,7 @@ const processDocument = ({ cleanedText = "", cleanedHtml = "" }) => {
                 cells.push($(cell).text().trim());
             });
 
-            if (cells.length > 0) {
+            if(cells.length > 0) {
                 rows.push(cells);
             }
         });
@@ -27,17 +27,14 @@ const processDocument = ({ cleanedText = "", cleanedHtml = "" }) => {
 
     // Recursively traverse HTML elements
     const traverseDocument = (parent) => {
-
         $(parent).children().each((index, element) => {
             const node = $(element);
             const tagName = element.tagName?.toLowerCase();
 
-            // Skip unnecessary elements
-            if (["script", "style"].includes(tagName)) {
+            if(["script", "style"].includes(tagName)) {
                 return;
             }
 
-            // Handle tables
             if (tagName === "table") {
                 const tableData = extractTable(element);
 

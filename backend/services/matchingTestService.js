@@ -5,13 +5,11 @@ const { matchAllTargets } = require("./targetMatchingService");
 const testMatching = async (processedDocument) => {
     console.log("Generating document embeddings...");
 
-    const embeddedDocument =
-        await generateBlockEmbeddings(processedDocument);
+    const embeddedDocument = await generateBlockEmbeddings(processedDocument);
 
     console.log("Generating target embeddings...");
 
-    const embeddedTargets =
-        await generateTargetEmbeddings();
+    const embeddedTargets = await generateTargetEmbeddings();
 
     console.log("Matching targets with document blocks...");
 
@@ -20,7 +18,7 @@ const testMatching = async (processedDocument) => {
         embeddedDocument.blocks,
         5
     );
-
+   
     return results;
 };
 

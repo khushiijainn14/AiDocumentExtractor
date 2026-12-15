@@ -1,33 +1,26 @@
-
 const extractionSchema = require("../config/extractionSchema.js");
 
 const createEmptyOutput = (schema) => {
-    if (schema.type === "object") {
+    if(schema.type === "object") {
         const output = {};
-
-        for (const [key, value] of Object.entries(schema.properties || {})) {
+        for(const [key, value] of Object.entries(schema.properties || {})) {
             output[key] = createEmptyOutput(value);
         }
-
         return output;
     }
 
-    if (schema.type === "array") {
+    if(schema.type === "array") {
         return [];
     }
-
-    if (schema.type === "string") {
+    if(schema.type === "string") {
         return "";
     }
-
-    if (schema.type === "number") {
+    if(schema.type === "number") {
         return 0;
     }
-
-    if (schema.type === "boolean") {
+    if(schema.type === "boolean") {
         return false;
     }
-
     return null;
 };
 
