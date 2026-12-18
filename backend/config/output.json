@@ -1,0 +1,239 @@
+{
+  "boardreporttext": [
+    {
+      "Board_company": [
+        {
+          "company name": "",
+          "cin": "",
+          "type": ""
+        }
+      ],
+      "Board_directors": [
+        {
+          "din": "",
+          "name": "",
+          "date": "",
+          "place": ""
+        }
+      ]
+    }
+  ],
+  "signatory_details": [
+    {
+      "din": "",
+      "name": "",
+      "date": "",
+      "place": ""
+    }
+  ],
+  "websitename": [
+    {
+      "websitename": ""
+    }
+  ],
+  "meeting_boardofdirectors": {
+    "total_meetings_held": 0,
+    "meetings": [
+      {
+        "serial_number": 0,
+        "date": "",
+        "board_strength": 0,
+        "directors_present": 0,
+        "percentage_attendance": ""
+      }
+    ]
+  },
+  "attendance_of_directors": [],
+  "committee_meetings": {
+    "total_meetings_held": 0,
+    "meetings": []
+  },
+  "Directors_Responsibility_statement": {
+    "content": ""
+  },
+  "auditor_reported_frauds": {
+    "content": ""
+  },
+  "independent_director_declaration": {
+    "content": ""
+  },
+  "director_appointment_remuneration_disclosure": {
+    "content": ""
+  },
+  "statutory_auditor_remarks": [
+    {
+      "sr_no": 0,
+      "auditor_remark": "",
+      "director_comment": ""
+    }
+  ],
+  "secretarial_auditor_remarks": [
+    {
+      "sr_no": 0,
+      "auditor_remark": "",
+      "director_comment": ""
+    }
+  ],
+  "section_186_details": {
+    "loan_or_guarantee_given": "",
+    "company_undersection186(11)": "",
+    "reportable_transaction": "",
+    "non_reportable_reason": ""
+  },
+  "company_state_description": {
+    "content": ""
+  },
+  "reserves_transfer": {
+    "description": "",
+    "amount_in_inr": ""
+  },
+  "dividend_recommendation": {
+    "description": "",
+    "amount_in_inr": 0
+  },
+  "material_changes_post_fy": {
+    "content": ""
+  },
+  "risk_management_policy": {
+    "content": ""
+  },
+  "rule_8_8a_disclosures": {
+    "technology_absorption": "",
+    "energy_conservation": "",
+    "foreign_exchange_earnings_outgo": "",
+    "subsidiary_performance": "",
+    "rule_8_5_disclosures": {
+      "subsidiary_changes": "",
+      "independent_director_opinion": "",
+      "internal_financial_controls": "",
+      "cost_records_maintenance": "",
+      "ibc_proceedings": "",
+      "valuation_difference": "",
+      "financial_summary": "",
+      "change_in_nature_of_business": "",
+      "directors_kmp_changes": ""
+    },
+    "deposits_disclosures": {
+      "accepted": "",
+      "unpaid_or_unclaimed": "",
+      "default_beginning": "",
+      "default_max": "",
+      "default_end": "",
+      "cases_default_beginning": "",
+      "cases_default_max": "",
+      "cases_default_end": "",
+      "non_compliant_deposits": ""
+    },
+    "significant_orders": "",
+    "board_evaluation_statement": "",
+    "statutory_compliances": {
+      "sexual_harassment": {
+        "compliance_statement": "",
+        "complaints_received": 0,
+        "complaints_disposed": 0,
+        "complaints_beyond_90_days": 0
+      },
+      "maternity_benefit_compliance": ""
+    },
+    "employee_count": {
+      "female": 0,
+      "male": 0,
+      "transgender": 0
+    }
+  },
+  "other_matters": [],
+  "related_party_transaction": "",
+  "holding_subsidiary": {
+    "number_of_company": 0,
+    "meetings": []
+  },
+  "managerial_personnel": {
+    "Number_Directors_and_Key_managerial_personnel": 0,
+    "meetings": []
+  },
+  "managerial_personnel_during_the_year": {
+    "Number_Directors_and_Key_managerial_personnel": 0,
+    "meetings": []
+  },
+  "share_capital": {
+    "totalquantityequitysharespriviousyear": "",
+    "totalequitysharespriviousyearrupeesvalue": "",
+    "totalequitysharespriviousyearrupees": "",
+    "totalPremiumequitysharespriviousyearrupees": "",
+    "totalquantitypreferensesharespriviousyear": "",
+    "totalpreferensesharespriviousyearrupeesvalue": "",
+    "totalpreferensesharespriviousyearrupees": "",
+    "totalPremiumPreferencesharespriviousyearrupees": "",
+    "currentYearShareChanges": {
+      "publicIssue": {
+        "numberOfShares": "",
+        "totalNominalAmount": "",
+        "totalPaidUpAmount": "",
+        "totalPremiumAmount": ""
+      },
+      "rightsIssue": {
+        "numberOfShares": "",
+        "totalNominalAmount": "",
+        "totalPaidUpAmount": "",
+        "totalPremiumAmount": ""
+      },
+      "bonusIssue": {
+        "numberOfShares": "",
+        "totalNominalAmount": "",
+        "totalPaidUpAmount": "",
+        "totalPremiumAmount": ""
+      },
+      "privatePlacement/Preferential allotment": {
+        "numberOfShares": "",
+        "totalNominalAmount": "",
+        "totalPaidUpAmount": "",
+        "totalPremiumAmount": ""
+      },
+      "esops": {
+        "numberOfShares": "",
+        "totalNominalAmount": "",
+        "totalPaidUpAmount": "",
+        "totalPremiumAmount": ""
+      },
+      "sweatEquity": {
+        "numberOfShares": "",
+        "totalNominalAmount": "",
+        "totalPaidUpAmount": "",
+        "totalPremiumAmount": ""
+      },
+      "conversionOfPreferenceShares": {
+        "numberOfShares": "",
+        "totalNominalAmount": "",
+        "totalPaidUpAmount": "",
+        "totalPremiumAmount": ""
+      },
+      "conversionOfDebentures": {
+        "numberOfShares": "",
+        "totalNominalAmount": "",
+        "totalPaidUpAmount": "",
+        "totalPremiumAmount": ""
+      },
+      "gdrsOrAdrs": {
+        "numberOfShares": "",
+        "totalNominalAmount": "",
+        "totalPaidUpAmount": "",
+        "totalPremiumAmount": ""
+      },
+      "otherissuevaluethatarenotproperlymentioned": {
+        "otherEquityShares": ""
+      },
+      "Issuesofshares": {
+        "numberOfShares": "",
+        "totalNominalAmount": "",
+        "totalPaidUpAmount": "",
+        "totalPremiumAmount": ""
+      },
+      "Re-issueofforfeitedshares": {
+        "numberOfShares": "",
+        "totalNominalAmount": "",
+        "totalPaidUpAmount": "",
+        "totalPremiumAmount": ""
+      }
+    }
+  }
+}

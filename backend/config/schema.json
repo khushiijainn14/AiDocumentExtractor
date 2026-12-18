@@ -1,0 +1,779 @@
+
+{
+  "fields": [
+    {
+      "field_id": "company_name",
+      "output_path": "$.boardreporttext[*].Board_company[*]['company name']",
+      "type": "string",
+      "query": "What is the registered name of the company?"
+    },
+    {
+      "field_id": "company_cin",
+      "output_path": "$.boardreporttext[*].Board_company[*].cin",
+      "type": "string",
+      "query": "What is the Corporate Identification Number (CIN) of the company?"
+    },
+    {
+      "field_id": "company_type",
+      "output_path": "$.boardreporttext[*].Board_company[*].type",
+      "type": "string",
+      "query": "What is the legal type or classification of the company?"
+    },
+    {
+      "field_id": "board_director_din",
+      "output_path": "$.boardreporttext[*].Board_directors[*].din",
+      "type": "string",
+      "query": "What is the DIN of each director mentioned in the board report?"
+    },
+    {
+      "field_id": "board_director_name",
+      "output_path": "$.boardreporttext[*].Board_directors[*].name",
+      "type": "string",
+      "query": "What are the names of the directors on the company's board?"
+    },
+    {
+      "field_id": "board_director_date",
+      "output_path": "$.boardreporttext[*].Board_directors[*].date",
+      "type": "string",
+      "query": "What is the appointment or joining date of each director?"
+    },
+    {
+      "field_id": "board_director_place",
+      "output_path": "$.boardreporttext[*].Board_directors[*].place",
+      "type": "string",
+      "query": "What is the place associated with each director's details?"
+    },
+    {
+      "field_id": "signatory_din",
+      "output_path": "$.signatory_details[*].din",
+      "type": "string",
+      "query": "What is the DIN of each person signing the board report?"
+    },
+    {
+      "field_id": "signatory_name",
+      "output_path": "$.signatory_details[*].name",
+      "type": "string",
+      "query": "Who are the authorized signatories of the board report?"
+    },
+    {
+      "field_id": "signatory_date",
+      "output_path": "$.signatory_details[*].date",
+      "type": "string",
+      "query": "What is the date of signing of the board report?"
+    },
+    {
+      "field_id": "signatory_place",
+      "output_path": "$.signatory_details[*].place",
+      "type": "string",
+      "query": "At which place was the board report signed?"
+    },
+    {
+      "field_id": "website_name",
+      "output_path": "$.websitename[*].websitename",
+      "type": "string",
+      "query": "What is the company's official website address?"
+    },
+    {
+      "field_id": "board_total_meetings",
+      "output_path": "$.meeting_boardofdirectors.total_meetings_held",
+      "type": "number",
+      "query": "How many Board of Directors meetings were held during the financial year?"
+    },
+    {
+      "field_id": "board_meeting_serial_number",
+      "output_path": "$.meeting_boardofdirectors.meetings[*].serial_number",
+      "type": "number",
+      "query": "What is the serial number of each Board of Directors meeting?"
+    },
+    {
+      "field_id": "board_meeting_date",
+      "output_path": "$.meeting_boardofdirectors.meetings[*].date",
+      "type": "string",
+      "query": "What were the dates of the Board of Directors meetings?"
+    },
+    {
+      "field_id": "board_meeting_strength",
+      "output_path": "$.meeting_boardofdirectors.meetings[*].board_strength",
+      "type": "number",
+      "query": "What was the total board strength at each Board of Directors meeting?"
+    },
+    {
+      "field_id": "board_meeting_directors_present",
+      "output_path": "$.meeting_boardofdirectors.meetings[*].directors_present",
+      "type": "number",
+      "query": "How many directors were present at each Board of Directors meeting?"
+    },
+    {
+      "field_id": "board_meeting_attendance_percentage",
+      "output_path": "$.meeting_boardofdirectors.meetings[*].percentage_attendance",
+      "type": "string",
+      "query": "What was the percentage attendance at each Board of Directors meeting?"
+    },
+    {
+      "field_id": "committee_total_meetings",
+      "output_path": "$.committee_meetings.total_meetings_held",
+      "type": "number",
+      "query": "How many committee meetings were held during the financial year?"
+    },
+    {
+      "field_id": "directors_responsibility_statement",
+      "output_path": "$.Directors_Responsibility_statement.content",
+      "type": "string",
+      "query": "What has the Board stated regarding directors' responsibilities under Section 134(5) of the Companies Act, 2013?"
+    },
+    {
+      "field_id": "auditor_reported_frauds",
+      "output_path": "$.auditor_reported_frauds.content",
+      "type": "string",
+      "query": "What does the board report state about frauds reported by the auditors?"
+    },
+    {
+      "field_id": "independent_director_declaration",
+      "output_path": "$.independent_director_declaration.content",
+      "type": "string",
+      "query": "What does the board report disclose about the applicability of independent director requirements?"
+    },
+    {
+      "field_id": "director_appointment_remuneration",
+      "output_path": "$.director_appointment_remuneration_disclosure.content",
+      "type": "string",
+      "query": "What is disclosed about the appointment and remuneration policy for directors under Section 178?"
+    },
+    {
+      "field_id": "statutory_auditor_sr_no",
+      "output_path": "$.statutory_auditor_remarks[*].sr_no",
+      "type": "number",
+      "query": "What is the serial number of each statutory auditor remark?"
+    },
+    {
+      "field_id": "statutory_auditor_remark",
+      "output_path": "$.statutory_auditor_remarks[*].auditor_remark",
+      "type": "string",
+      "query": "What observations, qualifications, reservations, adverse remarks or disclaimers were made by the statutory auditors?"
+    },
+    {
+      "field_id": "statutory_auditor_director_comment",
+      "output_path": "$.statutory_auditor_remarks[*].director_comment",
+      "type": "string",
+      "query": "What explanation or comments have the directors provided in response to statutory auditor remarks?"
+    },
+    {
+      "field_id": "secretarial_auditor_sr_no",
+      "output_path": "$.secretarial_auditor_remarks[*].sr_no",
+      "type": "number",
+      "query": "What is the serial number of each secretarial auditor remark?"
+    },
+    {
+      "field_id": "secretarial_auditor_remark",
+      "output_path": "$.secretarial_auditor_remarks[*].auditor_remark",
+      "type": "string",
+      "query": "What observations or remarks are disclosed regarding the secretarial audit?"
+    },
+    {
+      "field_id": "secretarial_auditor_director_comment",
+      "output_path": "$.secretarial_auditor_remarks[*].director_comment",
+      "type": "string",
+      "query": "What comments have the directors provided regarding the secretarial auditor's remarks?"
+    },
+    {
+      "field_id": "section_186_loan_guarantee",
+      "output_path": "$.section_186_details.loan_or_guarantee_given",
+      "type": "string",
+      "query": "Did the company provide any loans or guarantees under Section 186 during the financial year?"
+    },
+    {
+      "field_id": "section_186_company_exemption",
+      "output_path": "$.section_186_details.company_undersection186(11)",
+      "type": "string",
+      "query": "Does the company fall under the provisions or exemption of Section 186(11)?"
+    },
+    {
+      "field_id": "section_186_reportable_transaction",
+      "output_path": "$.section_186_details.reportable_transaction",
+      "type": "string",
+      "query": "Were there any reportable transactions under Section 186 of the Companies Act?"
+    },
+    {
+      "field_id": "section_186_non_reportable_reason",
+      "output_path": "$.section_186_details.non_reportable_reason",
+      "type": "string",
+      "query": "What reason is provided for transactions not being reportable under Section 186?"
+    },
+    {
+      "field_id": "company_state_description",
+      "output_path": "$.company_state_description.content",
+      "type": "string",
+      "query": "What is the description of the company's state of affairs, financial performance and business outlook during the year?"
+    },
+    {
+      "field_id": "reserves_transfer_description",
+      "output_path": "$.reserves_transfer.description",
+      "type": "string",
+      "query": "What does the board report disclose about the transfer of amounts to reserves?"
+    },
+    {
+      "field_id": "reserves_transfer_amount",
+      "output_path": "$.reserves_transfer.amount_in_inr",
+      "type": "string",
+      "query": "What amount was transferred to reserves during the financial year?"
+    },
+    {
+      "field_id": "dividend_recommendation_description",
+      "output_path": "$.dividend_recommendation.description",
+      "type": "string",
+      "query": "What is the board's recommendation or declaration regarding dividend for the financial year?"
+    },
+    {
+      "field_id": "dividend_amount",
+      "output_path": "$.dividend_recommendation.amount_in_inr",
+      "type": "number",
+      "query": "What is the dividend amount recommended or declared for the financial year?"
+    },
+    {
+      "field_id": "material_changes_post_fy",
+      "output_path": "$.material_changes_post_fy.content",
+      "type": "string",
+      "query": "Were there any material changes or commitments affecting the company's financial position after the end of the financial year?"
+    },
+    {
+      "field_id": "risk_management_policy",
+      "output_path": "$.risk_management_policy.content",
+      "type": "string",
+      "query": "What does the board report disclose about the company's risk management policy and risk factors?"
+    },
+    {
+      "field_id": "technology_absorption",
+      "output_path": "$.rule_8_8a_disclosures.technology_absorption",
+      "type": "string",
+      "query": "What information is disclosed about technology absorption by the company?"
+    },
+    {
+      "field_id": "energy_conservation",
+      "output_path": "$.rule_8_8a_disclosures.energy_conservation",
+      "type": "string",
+      "query": "What measures has the company taken regarding energy conservation?"
+    },
+    {
+      "field_id": "foreign_exchange_earnings_outgo",
+      "output_path": "$.rule_8_8a_disclosures.foreign_exchange_earnings_outgo",
+      "type": "string",
+      "query": "What are the foreign exchange earnings and outgo of the company?"
+    },
+    {
+      "field_id": "subsidiary_performance",
+      "output_path": "$.rule_8_8a_disclosures.subsidiary_performance",
+      "type": "string",
+      "query": "What information is disclosed about the performance of subsidiaries?"
+    },
+    {
+      "field_id": "subsidiary_changes",
+      "output_path": "$.rule_8_8a_disclosures.rule_8_5_disclosures.subsidiary_changes",
+      "type": "string",
+      "query": "Were there any changes in subsidiaries, joint ventures or associate companies during the financial year?"
+    },
+    {
+      "field_id": "independent_director_opinion",
+      "output_path": "$.rule_8_8a_disclosures.rule_8_5_disclosures.independent_director_opinion",
+      "type": "string",
+      "query": "What opinion or declaration is disclosed regarding independent directors?"
+    },
+    {
+      "field_id": "internal_financial_controls",
+      "output_path": "$.rule_8_8a_disclosures.rule_8_5_disclosures.internal_financial_controls",
+      "type": "string",
+      "query": "What is disclosed about the adequacy and effectiveness of internal financial controls?"
+    },
+    {
+      "field_id": "cost_records_maintenance",
+      "output_path": "$.rule_8_8a_disclosures.rule_8_5_disclosures.cost_records_maintenance",
+      "type": "string",
+      "query": "Are cost records required to be maintained under Section 148, and what is disclosed about compliance?"
+    },
+    {
+      "field_id": "ibc_proceedings",
+      "output_path": "$.rule_8_8a_disclosures.rule_8_5_disclosures.ibc_proceedings",
+      "type": "string",
+      "query": "Were any proceedings initiated against the company under the Insolvency and Bankruptcy Code?"
+    },
+    {
+      "field_id": "valuation_difference",
+      "output_path": "$.rule_8_8a_disclosures.rule_8_5_disclosures.valuation_difference",
+      "type": "string",
+      "query": "Was there any one-time settlement with banks or financial institutions involving valuation differences?"
+    },
+    {
+      "field_id": "financial_summary",
+      "output_path": "$.rule_8_8a_disclosures.rule_8_5_disclosures.financial_summary",
+      "type": "string",
+      "query": "What is the financial summary of the company, including revenue, expenses, profit or loss, tax and other financial figures?"
+    },
+    {
+      "field_id": "change_in_nature_of_business",
+      "output_path": "$.rule_8_8a_disclosures.rule_8_5_disclosures.change_in_nature_of_business",
+      "type": "string",
+      "query": "Were there any changes in the nature of the company's business during the financial year?"
+    },
+    {
+      "field_id": "directors_kmp_changes",
+      "output_path": "$.rule_8_8a_disclosures.rule_8_5_disclosures.directors_kmp_changes",
+      "type": "string",
+      "query": "Were there any changes in the composition of the board or key managerial personnel during the financial year?"
+    },
+    {
+      "field_id": "deposits_accepted",
+      "output_path": "$.deposits_disclosures.accepted",
+      "type": "string",
+      "query": "Did the company accept deposits during the financial year?"
+    },
+    {
+      "field_id": "unpaid_unclaimed_deposits",
+      "output_path": "$.deposits_disclosures.unpaid_or_unclaimed",
+      "type": "string",
+      "query": "Were there any unpaid or unclaimed deposits at the end of the financial year?"
+    },
+    {
+      "field_id": "deposit_default_beginning",
+      "output_path": "$.deposits_disclosures.default_beginning",
+      "type": "string",
+      "query": "What was the amount of default in repayment of deposits at the beginning of the financial year?"
+    },
+    {
+      "field_id": "deposit_default_max",
+      "output_path": "$.deposits_disclosures.default_max",
+      "type": "string",
+      "query": "What was the maximum amount of default in repayment of deposits during the financial year?"
+    },
+    {
+      "field_id": "deposit_default_end",
+      "output_path": "$.deposits_disclosures.default_end",
+      "type": "string",
+      "query": "What was the amount of default in repayment of deposits at the end of the financial year?"
+    },
+    {
+      "field_id": "deposit_default_cases_beginning",
+      "output_path": "$.deposits_disclosures.cases_default_beginning",
+      "type": "string",
+      "query": "How many cases of default in repayment of deposits existed at the beginning of the financial year?"
+    },
+    {
+      "field_id": "deposit_default_cases_max",
+      "output_path": "$.deposits_disclosures.cases_default_max",
+      "type": "string",
+      "query": "What was the maximum number of cases of default in repayment of deposits during the financial year?"
+    },
+    {
+      "field_id": "deposit_default_cases_end",
+      "output_path": "$.deposits_disclosures.cases_default_end",
+      "type": "string",
+      "query": "How many cases of default in repayment of deposits existed at the end of the financial year?"
+    },
+    {
+      "field_id": "non_compliant_deposits",
+      "output_path": "$.deposits_disclosures.non_compliant_deposits",
+      "type": "string",
+      "query": "Were there any deposits that were not in compliance with the Companies Act?"
+    },
+    {
+      "field_id": "significant_orders",
+      "output_path": "$.significant_orders",
+      "type": "string",
+      "query": "Were any significant or material orders passed by regulators or courts that could affect the company's going concern status or future operations?"
+    },
+    {
+      "field_id": "board_evaluation_statement",
+      "output_path": "$.board_evaluation_statement",
+      "type": "string",
+      "query": "What does the board report disclose about the evaluation of the board, its committees and individual directors?"
+    },
+    {
+      "field_id": "sexual_harassment_compliance",
+      "output_path": "$.statutory_compliances.sexual_harassment.compliance_statement",
+      "type": "string",
+      "query": "What does the company disclose about compliance with the Sexual Harassment of Women at Workplace Act, 2013?"
+    },
+    {
+      "field_id": "sexual_harassment_complaints_received",
+      "output_path": "$.statutory_compliances.sexual_harassment.complaints_received",
+      "type": "number",
+      "query": "How many sexual harassment complaints were received during the financial year?"
+    },
+    {
+      "field_id": "sexual_harassment_complaints_disposed",
+      "output_path": "$.statutory_compliances.sexual_harassment.complaints_disposed",
+      "type": "number",
+      "query": "How many sexual harassment complaints were disposed of during the financial year?"
+    },
+    {
+      "field_id": "sexual_harassment_complaints_beyond_90_days",
+      "output_path": "$.statutory_compliances.sexual_harassment.complaints_beyond_90_days",
+      "type": "number",
+      "query": "How many sexual harassment complaints remained pending for more than 90 days?"
+    },
+    {
+      "field_id": "maternity_benefit_compliance",
+      "output_path": "$.statutory_compliances.maternity_benefit_compliance",
+      "type": "string",
+      "query": "What does the company disclose about compliance with the Maternity Benefit Act?"
+    },
+    {
+      "field_id": "employee_female_count",
+      "output_path": "$.employee_count.female",
+      "type": "number",
+      "query": "How many female employees were employed by the company?"
+    },
+    {
+      "field_id": "employee_male_count",
+      "output_path": "$.employee_count.male",
+      "type": "number",
+      "query": "How many male employees were employed by the company?"
+    },
+    {
+      "field_id": "employee_transgender_count",
+      "output_path": "$.employee_count.transgender",
+      "type": "number",
+      "query": "How many transgender employees were employed by the company?"
+    },
+    {
+      "field_id": "related_party_transaction",
+      "output_path": "$.related_party_transaction",
+      "type": "string",
+      "query": "Were there any related party transactions during the financial year?"
+    },
+    {
+      "field_id": "holding_subsidiary_company_count",
+      "output_path": "$.holding_subsidiary.number_of_company",
+      "type": "number",
+      "query": "How many holding, subsidiary, joint venture or associate companies are disclosed?"
+    },
+    {
+      "field_id": "managerial_personnel_count",
+      "output_path": "$.managerial_personnel.Number_Directors_and_Key_managerial_personnel",
+      "type": "number",
+      "query": "What is the number of directors and key managerial personnel disclosed in this section?"
+    },
+    {
+      "field_id": "managerial_personnel_during_year_count",
+      "output_path": "$.managerial_personnel_during_the_year.Number_Directors_and_Key_managerial_personnel",
+      "type": "number",
+      "query": "How many directors and key managerial personnel were appointed or changed during the financial year?"
+    },
+    {
+      "field_id": "previous_year_equity_share_quantity",
+      "output_path": "$.share_capital.totalquantityequitysharespriviousyear",
+      "type": "string",
+      "query": "What was the total number of equity shares at the end of the previous financial year?"
+    },
+    {
+      "field_id": "previous_year_equity_share_value",
+      "output_path": "$.share_capital.totalequitysharespriviousyearrupeesvalue",
+      "type": "string",
+      "query": "What was the total nominal rupee value of equity shares for the previous financial year?"
+    },
+    {
+      "field_id": "previous_year_equity_share_amount",
+      "output_path": "$.share_capital.totalequitysharespriviousyearrupees",
+      "type": "string",
+      "query": "What was the total amount of equity share capital in rupees for the previous financial year?"
+    },
+    {
+      "field_id": "previous_year_equity_share_premium",
+      "output_path": "$.share_capital.totalPremiumequitysharespriviousyearrupees",
+      "type": "string",
+      "query": "What was the total premium on equity shares for the previous financial year?"
+    },
+    {
+      "field_id": "previous_year_preference_share_quantity",
+      "output_path": "$.share_capital.totalquantitypreferensesharespriviousyear",
+      "type": "string",
+      "query": "What was the total number of preference shares for the previous financial year?"
+    },
+    {
+      "field_id": "previous_year_preference_share_value",
+      "output_path": "$.share_capital.totalpreferensesharespriviousyearrupeesvalue",
+      "type": "string",
+      "query": "What was the total nominal rupee value of preference shares for the previous financial year?"
+    },
+    {
+      "field_id": "previous_year_preference_share_amount",
+      "output_path": "$.share_capital.totalpreferensesharespriviousyearrupees",
+      "type": "string",
+      "query": "What was the total preference share capital amount in rupees for the previous financial year?"
+    },
+    {
+      "field_id": "previous_year_preference_share_premium",
+      "output_path": "$.share_capital.totalPremiumPreferencesharespriviousyearrupees",
+      "type": "string",
+      "query": "What was the total premium on preference shares for the previous financial year?"
+    },
+    {
+      "field_id": "public_issue_number_of_shares",
+      "output_path": "$.share_capital.currentYearShareChanges.publicIssue.numberOfShares",
+      "type": "string",
+      "query": "How many shares were issued through a public issue during the current financial year?"
+    },
+    {
+      "field_id": "public_issue_nominal_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.publicIssue.totalNominalAmount",
+      "type": "string",
+      "query": "What was the total nominal amount of shares issued through a public issue?"
+    },
+    {
+      "field_id": "public_issue_paid_up_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.publicIssue.totalPaidUpAmount",
+      "type": "string",
+      "query": "What was the total paid-up amount of shares issued through a public issue?"
+    },
+    {
+      "field_id": "public_issue_premium_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.publicIssue.totalPremiumAmount",
+      "type": "string",
+      "query": "What was the total premium amount on shares issued through a public issue?"
+    },
+    {
+      "field_id": "rights_issue_number_of_shares",
+      "output_path": "$.share_capital.currentYearShareChanges.rightsIssue.numberOfShares",
+      "type": "string",
+      "query": "How many shares were issued through a rights issue during the current financial year?"
+    },
+    {
+      "field_id": "rights_issue_nominal_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.rightsIssue.totalNominalAmount",
+      "type": "string",
+      "query": "What was the total nominal amount of shares issued through a rights issue?"
+    },
+    {
+      "field_id": "rights_issue_paid_up_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.rightsIssue.totalPaidUpAmount",
+      "type": "string",
+      "query": "What was the total paid-up amount of shares issued through a rights issue?"
+    },
+    {
+      "field_id": "rights_issue_premium_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.rightsIssue.totalPremiumAmount",
+      "type": "string",
+      "query": "What was the total premium amount on shares issued through a rights issue?"
+    },
+    {
+      "field_id": "bonus_issue_number_of_shares",
+      "output_path": "$.share_capital.currentYearShareChanges.bonusIssue.numberOfShares",
+      "type": "string",
+      "query": "How many bonus shares were issued during the current financial year?"
+    },
+    {
+      "field_id": "bonus_issue_nominal_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.bonusIssue.totalNominalAmount",
+      "type": "string",
+      "query": "What was the total nominal amount of bonus shares issued?"
+    },
+    {
+      "field_id": "bonus_issue_paid_up_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.bonusIssue.totalPaidUpAmount",
+      "type": "string",
+      "query": "What was the total paid-up amount of bonus shares issued?"
+    },
+    {
+      "field_id": "bonus_issue_premium_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.bonusIssue.totalPremiumAmount",
+      "type": "string",
+      "query": "What was the total premium amount on bonus shares issued?"
+    },
+    {
+      "field_id": "private_placement_number_of_shares",
+      "output_path": "$.share_capital.currentYearShareChanges['private placement/Preferential allotment'].numberOfShares",
+      "type": "string",
+      "query": "How many shares were issued through private placement or preferential allotment?"
+    },
+    {
+      "field_id": "private_placement_nominal_amount",
+      "output_path": "$.share_capital.currentYearShareChanges['private placement/Preferential allotment'].totalNominalAmount",
+      "type": "string",
+      "query": "What was the total nominal amount of shares issued through private placement or preferential allotment?"
+    },
+    {
+      "field_id": "private_placement_paid_up_amount",
+      "output_path": "$.share_capital.currentYearShareChanges['private placement/Preferential allotment'].totalPaidUpAmount",
+      "type": "string",
+      "query": "What was the total paid-up amount of shares issued through private placement or preferential allotment?"
+    },
+    {
+      "field_id": "private_placement_premium_amount",
+      "output_path": "$.share_capital.currentYearShareChanges['private placement/Preferential allotment'].totalPremiumAmount",
+      "type": "string",
+      "query": "What was the total premium amount on shares issued through private placement or preferential allotment?"
+    },
+    {
+      "field_id": "esop_number_of_shares",
+      "output_path": "$.share_capital.currentYearShareChanges.esops.numberOfShares",
+      "type": "string",
+      "query": "How many shares were issued under employee stock option plans (ESOPs)?"
+    },
+    {
+      "field_id": "esop_nominal_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.esops.totalNominalAmount",
+      "type": "string",
+      "query": "What was the total nominal amount of shares issued under ESOPs?"
+    },
+    {
+      "field_id": "esop_paid_up_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.esops.totalPaidUpAmount",
+      "type": "string",
+      "query": "What was the total paid-up amount of shares issued under ESOPs?"
+    },
+    {
+      "field_id": "esop_premium_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.esops.totalPremiumAmount",
+      "type": "string",
+      "query": "What was the total premium amount on shares issued under ESOPs?"
+    },
+    {
+      "field_id": "sweat_equity_number_of_shares",
+      "output_path": "$.share_capital.currentYearShareChanges.sweatEquity.numberOfShares",
+      "type": "string",
+      "query": "How many sweat equity shares were issued during the current financial year?"
+    },
+    {
+      "field_id": "sweat_equity_nominal_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.sweatEquity.totalNominalAmount",
+      "type": "string",
+      "query": "What was the total nominal amount of sweat equity shares issued?"
+    },
+    {
+      "field_id": "sweat_equity_paid_up_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.sweatEquity.totalPaidUpAmount",
+      "type": "string",
+      "query": "What was the total paid-up amount of sweat equity shares issued?"
+    },
+    {
+      "field_id": "sweat_equity_premium_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.sweatEquity.totalPremiumAmount",
+      "type": "string",
+      "query": "What was the total premium amount on sweat equity shares issued?"
+    },
+    {
+      "field_id": "conversion_preference_number_of_shares",
+      "output_path": "$.share_capital.currentYearShareChanges.conversionOfPreferenceShares.numberOfShares",
+      "type": "string",
+      "query": "How many equity shares were issued through conversion of preference shares?"
+    },
+    {
+      "field_id": "conversion_preference_nominal_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.conversionOfPreferenceShares.totalNominalAmount",
+      "type": "string",
+      "query": "What was the total nominal amount of shares issued through conversion of preference shares?"
+    },
+    {
+      "field_id": "conversion_preference_paid_up_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.conversionOfPreferenceShares.totalPaidUpAmount",
+      "type": "string",
+      "query": "What was the total paid-up amount of shares issued through conversion of preference shares?"
+    },
+    {
+      "field_id": "conversion_preference_premium_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.conversionOfPreferenceShares.totalPremiumAmount",
+      "type": "string",
+      "query": "What was the total premium amount on shares issued through conversion of preference shares?"
+    },
+    {
+      "field_id": "conversion_debentures_number_of_shares",
+      "output_path": "$.share_capital.currentYearShareChanges.conversionOfDebentures.numberOfShares",
+      "type": "string",
+      "query": "How many shares were issued through conversion of debentures?"
+    },
+    {
+      "field_id": "conversion_debentures_nominal_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.conversionOfDebentures.totalNominalAmount",
+      "type": "string",
+      "query": "What was the total nominal amount of shares issued through conversion of debentures?"
+    },
+    {
+      "field_id": "conversion_debentures_paid_up_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.conversionOfDebentures.totalPaidUpAmount",
+      "type": "string",
+      "query": "What was the total paid-up amount of shares issued through conversion of debentures?"
+    },
+    {
+      "field_id": "conversion_debentures_premium_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.conversionOfDebentures.totalPremiumAmount",
+      "type": "string",
+      "query": "What was the total premium amount on shares issued through conversion of debentures?"
+    },
+    {
+      "field_id": "gdr_adr_number_of_shares",
+      "output_path": "$.share_capital.currentYearShareChanges.gdrsOrAdrs.numberOfShares",
+      "type": "string",
+      "query": "How many shares were issued through global depository receipts or American depository receipts?"
+    },
+    {
+      "field_id": "gdr_adr_nominal_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.gdrsOrAdrs.totalNominalAmount",
+      "type": "string",
+      "query": "What was the total nominal amount of shares issued through GDRs or ADRs?"
+    },
+    {
+      "field_id": "gdr_adr_paid_up_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.gdrsOrAdrs.totalPaidUpAmount",
+      "type": "string",
+      "query": "What was the total paid-up amount of shares issued through GDRs or ADRs?"
+    },
+    {
+      "field_id": "gdr_adr_premium_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.gdrsOrAdrs.totalPremiumAmount",
+      "type": "string",
+      "query": "What was the total premium amount on shares issued through GDRs or ADRs?"
+    },
+    {
+      "field_id": "other_equity_shares",
+      "output_path": "$.share_capital.currentYearShareChanges.otherissuevaluethatarenotproperlymentioned.otherEquityShares",
+      "type": "string",
+      "query": "Were any other equity shares issued that do not fall under the specified issue categories?"
+    },
+    {
+      "field_id": "issues_of_shares_number",
+      "output_path": "$.share_capital.currentYearShareChanges.Issuesofshares.numberOfShares",
+      "type": "string",
+      "query": "What was the number of shares issued under the general issues of shares category?"
+    },
+    {
+      "field_id": "issues_of_shares_nominal_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.Issuesofshares.totalNominalAmount",
+      "type": "string",
+      "query": "What was the total nominal amount of shares issued under the general issues of shares category?"
+    },
+    {
+      "field_id": "issues_of_shares_paid_up_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.Issuesofshares.totalPaidUpAmount",
+      "type": "string",
+      "query": "What was the total paid-up amount of shares issued under the general issues of shares category?"
+    },
+    {
+      "field_id": "issues_of_shares_premium_amount",
+      "output_path": "$.share_capital.currentYearShareChanges.Issuesofshares.totalPremiumAmount",
+      "type": "string",
+      "query": "What was the total premium amount on shares issued under the general issues of shares category?"
+    },
+    {
+      "field_id": "reissue_forfeited_number_of_shares",
+      "output_path": "$.share_capital.currentYearShareChanges['Re-issueofforfeitedshares'].numberOfShares",
+      "type": "string",
+      "query": "How many forfeited shares were reissued during the current financial year?"
+    },
+    {
+      "field_id": "reissue_forfeited_nominal_amount",
+      "output_path": "$.share_capital.currentYearShareChanges['Re-issueofforfeitedshares'].totalNominalAmount",
+      "type": "string",
+      "query": "What was the total nominal amount of reissued forfeited shares?"
+    },
+    {
+      "field_id": "reissue_forfeited_paid_up_amount",
+      "output_path": "$.share_capital.currentYearShareChanges['Re-issueofforfeitedshares'].totalPaidUpAmount",
+      "type": "string",
+      "query": "What was the total paid-up amount of reissued forfeited shares?"
+    },
+    {
+      "field_id": "reissue_forfeited_premium_amount",
+      "output_path": "$.share_capital.currentYearShareChanges['Re-issueofforfeitedshares'].totalPremiumAmount",
+      "type": "string",
+      "query": "What was the total premium amount on reissued forfeited shares?"
+    }
+  ]
+}
